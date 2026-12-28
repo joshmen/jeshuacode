@@ -140,6 +140,7 @@ export interface Dict {
   foodCta: string;
   dentalBadge: string;
   dentalName: string;
+  dentalCta: string;
   dentalDesc: string;
   dentalItems: string[];
   botsTag: string;
@@ -259,6 +260,7 @@ const ES: Dict = {
   heroPlayNote: "Repartya, nuestra app de venta en ruta",
   repartyaSiteCta: "Conoce Repartya",
   alts: {
+    "dental": "Agenda semanal de Dental Office, con datos de demostración",
     "heroWeb": "Panel de Repartya: vendedores en vivo sobre el mapa, con datos de demostración",
     "heroApp": "App de Repartya: inicio del día del vendedor, con datos de demostración",
     "web-tablero": "Tablero del panel: ventas, cobrado y vendedores en ruta",
@@ -312,6 +314,7 @@ const ES: Dict = {
   foodCta: "Ver sitio",
   dentalBadge: "En desarrollo",
   dentalName: "Dental Office",
+  dentalCta: "Conócelo",
   dentalDesc: "Sistema para consultorios dentales, hoy en desarrollo y en pruebas.",
   botsTag: "WhatsApp y chat en tu sitio web",
   botsTry: "Prueba gratis",
@@ -625,6 +628,7 @@ const EN: Dict = {
   heroPlayNote: "Repartya, our route sales app",
   repartyaSiteCta: "Explore Repartya",
   alts: {
+    "dental": "Dental Office weekly schedule, demo data (screen in Spanish)",
     "heroWeb": "Repartya web panel: live sellers on the map, demo data (screen in Spanish)",
     "heroApp": "Repartya app: the seller's day at a glance, demo data (screen in Spanish)",
     "web-tablero": "Web dashboard: sales, collections and sellers on route (screen in Spanish)",
@@ -678,6 +682,7 @@ const EN: Dict = {
   foodCta: "Visit site",
   dentalBadge: "In development",
   dentalName: "Dental Office",
+  dentalCta: "Learn more",
   dentalDesc: "A system for dental practices, currently in development and testing.",
   botsTag: "WhatsApp and chat on your website",
   botsTry: "Free trial",

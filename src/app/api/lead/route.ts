@@ -7,6 +7,8 @@ const MAX_NAME = 120;
 const MAX_EMAIL = 160;
 const MAX_COMPANY = 160;
 const MAX_MESSAGE = 4000;
+const MAX_SHORT = 80;
+const DENTAL_ORIGIN = "dental-office";
 
 // Tiempo mínimo verosímil para que un humano llene el formulario.
 const MIN_FILL_MS = 2500;
@@ -41,6 +43,9 @@ export async function POST(req: Request) {
     event_id?: string;
     website?: string;
     elapsed_ms?: number;
+    phone?: string;
+    city?: string;
+    chairs?: string;
   };
   try {
     body = await req.json();
@@ -67,7 +72,23 @@ export async function POST(req: Request) {
   }
 
   const name = (body.name ?? "").toString().trim();
-  const message = (body.message ?? "").toString().trim();
+  let message = (body.message ?? "").toString().trim();
+
+  // Lista de espera de Dental Office: mismo endpoint, el mensaje se arma aquí.
+  const origin = body.origin === DENTAL_ORIGIN ? DENTAL_ORIGIN : undefined;
+  if (origin) {
+    const short = (v: unknown) => (v ?? "").toString().trim().slice(0, MAX_SHORT);
+    const [phone, city, chairs] = [short(body.phone), short(body.city), short(body.chairs)];
+    const email = (body.email ?? "").toString().trim();
+    const company = (body.company ?? "").toString().trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !company || !city || !chairs) {
+      return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
+    }
+    message =
+      `Lista de espera Dental Office\nCiudad: ${city}\nSillones o doctores: ${chairs}` +
+      (phone ? `\nTeléfono: ${phone}` : "");
+  }
+
   if (!name || !message) {
     return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
   }
@@ -87,6 +108,7 @@ export async function POST(req: Request) {
     message,
     email: body.email?.toString().trim() || undefined,
     company: body.company?.toString().trim() || undefined,
+    origin,
   };
   const eventId = (body.event_id ?? crypto.randomUUID()).toString();
   const sourceUrl = req.headers.get("referer") ?? "https://jeshuasoftware.com/";

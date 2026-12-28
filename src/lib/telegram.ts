@@ -3,7 +3,11 @@ export type LeadInput = {
   email?: string;
   company?: string;
   message: string;
+  origin?: string;
 };
+
+// Sin esto, un "_" en un correo rompe el Markdown, Telegram responde 400 y el lead se pierde.
+const escapeMarkdown = (value: string) => value.replace(/[_*`[]/g, "\\$&");
 
 export async function sendTelegramLead(lead: LeadInput): Promise<void> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
@@ -14,11 +18,13 @@ export async function sendTelegramLead(lead: LeadInput): Promise<void> {
   }
 
   const text =
-    `🟦 *Nuevo lead: jeshuasoftware.com*\n\n` +
-    `*Nombre:* ${lead.name}\n` +
-    (lead.email ? `*Correo:* ${lead.email}\n` : "") +
-    (lead.company ? `*Empresa:* ${lead.company}\n` : "") +
-    `*Mensaje:* ${lead.message}`;
+    (lead.origin
+      ? `🦷 *Nuevo lead: Dental Office (lista de espera)*\n*Origen:* ${lead.origin}\n\n`
+      : `🟦 *Nuevo lead: jeshuasoftware.com*\n\n`) +
+    `*Nombre:* ${escapeMarkdown(lead.name)}\n` +
+    (lead.email ? `*Correo:* ${escapeMarkdown(lead.email)}\n` : "") +
+    (lead.company ? `*Empresa:* ${escapeMarkdown(lead.company)}\n` : "") +
+    `*Mensaje:* ${escapeMarkdown(lead.message)}`;
 
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
