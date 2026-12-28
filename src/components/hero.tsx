@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { fbqTrack } from "@/lib/fbq";
 import Decor from "./decor";
+import PlayBadge from "./play-badge";
 
 /** Captura REAL del panel de Handy Sales (proyecto en produccion) en un marco de navegador. */
 function CrmWindow() {
@@ -36,10 +37,10 @@ function PhoneMock() {
   return (
     <div className="absolute -bottom-10 -right-4 z-3 hidden w-[150px] overflow-hidden rounded-[24px] border-[6px] border-[#0F1115] bg-[#0F1115] shadow-[0_30px_60px_rgba(16,24,40,.45)] md:block lg:w-[172px]">
       <Image
-        src="/images/real-handy-movil.png"
+        src="/images/repartya/app-hoy.webp"
         alt="App movil de Repartya: visitas del dia, pedidos y ventas del vendedor"
-        width={646}
-        height={1400}
+        width={540}
+        height={960}
         className="block w-full rounded-[18px]"
       />
     </div>
@@ -146,6 +147,11 @@ export default function Hero() {
           )}
 
           <div className="text-[13px] font-medium text-faint">{t.tiny}</div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 border-t border-line pt-5 lg:justify-start">
+            <PlayBadge small={t.playSmall} label={t.playAlt} />
+            <span className="max-w-[20ch] text-[14px] font-semibold leading-snug text-muted">{t.heroPlayNote}</span>
+          </div>
         </motion.div>
 
         <motion.div
