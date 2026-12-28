@@ -70,7 +70,7 @@ async function expectCards(page: Page, lang: keyof typeof COPY) {
   );
   await expect(section.locator('[data-project="food"] a')).toHaveAttribute("href", "https://repartyafood.com");
   await expect(section.getByTestId("cta-signup")).toHaveAttribute("href", SIGNUP);
-  await expect(section.locator('[data-project="dental"] a')).toHaveCount(0);
+  await expect(section.locator('[data-project="dental"] a')).toHaveAttribute("href", "/dental-office");
 }
 
 test("portada: proyectos, ligas e imagenes en ES y EN", async ({ page }) => {
