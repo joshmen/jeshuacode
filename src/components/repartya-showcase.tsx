@@ -3,10 +3,10 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { REPARTYA_URL, type Dict } from "@/lib/i18n";
 import PlayBadge from "./play-badge";
 
-export const APP_SHOTS = ["app-hoy", "app-ruta", "app-vender", "app-cobrar"];
+const LANDING_SHOTS = ["repartya/app-hoy", "repartya/app-ruta", "repartya/app-cobrar"];
 
 /** Bloque destacado de Repartya: lo comparten la landing y la propuesta privada. */
-export default function RepartyaShowcase({ t }: { t: Dict }) {
+export default function RepartyaShowcase({ t, shots = LANDING_SHOTS }: { t: Dict; shots?: string[] }) {
   return (
     <article
       data-testid="project-card"
@@ -38,10 +38,10 @@ export default function RepartyaShowcase({ t }: { t: Dict }) {
         </div>
       </div>
 
-      {/* aspect 16/10 = ratio exacto de la captura, sin recorte */}
-      <div className="relative mt-8 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-[#F2F4F7]">
+      {/* aspect = ratio exacto de la captura, sin recorte */}
+      <div className="relative mt-8 aspect-[1425/528] w-full overflow-hidden rounded-2xl border border-line bg-[#F2F4F7]">
         <Image
-          src="/images/real-handy-web.png"
+          src="/images/repartya/web-tablero.webp"
           alt={t.repartyaWebAlt}
           fill
           sizes="(max-width: 1024px) 100vw, 1120px"
@@ -49,14 +49,18 @@ export default function RepartyaShowcase({ t }: { t: Dict }) {
         />
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-        {APP_SHOTS.map((shot) => (
+      <div
+        className={`mx-auto mt-6 grid grid-cols-2 gap-3 md:gap-5 ${
+          shots.length % 4 === 0 ? "md:grid-cols-4" : "max-w-[820px] md:grid-cols-3"
+        }`}
+      >
+        {shots.map((shot) => (
           <Image
             key={shot}
-            src={`/images/repartya/${shot}.webp`}
+            src={`/images/${shot}.webp`}
             alt={t.repartyaAppAlt}
             width={540}
-            height={960}
+            height={1200}
             className="w-full rounded-2xl border border-line"
           />
         ))}

@@ -17,12 +17,12 @@ function CrmWindow() {
         <span className="h-[10px] w-[10px] rounded-full bg-[#febc2e]" />
         <span className="h-[10px] w-[10px] rounded-full bg-[#28c840]" />
         <div className="ml-3 hidden h-[24px] max-w-[320px] flex-1 items-center rounded-md border border-[#E4E7EC] bg-white px-3 text-[11px] font-medium text-[#98A2B3] sm:flex">
-          app.repartya.com/dashboard
+          app.repartya.com
         </div>
       </div>
       <Image
-        src="/images/real-handy-web.png"
-        alt="Panel de Repartya: ventas del dia, pedidos, visitas y clientes activos"
+        src="/images/repartya/web-mapa.webp"
+        alt="Panel de Repartya: vendedores en vivo sobre el mapa, con datos de demostracion"
         width={1440}
         height={900}
         priority
@@ -40,7 +40,7 @@ function PhoneMock() {
         src="/images/repartya/app-hoy.webp"
         alt="App movil de Repartya: visitas del dia, pedidos y ventas del vendedor"
         width={540}
-        height={960}
+        height={1200}
         className="block w-full rounded-[18px]"
       />
     </div>

@@ -40,6 +40,17 @@ const PHOTOS = [
   { src: "meza-tamales", alt: "Tamales de Productos Meza" },
 ];
 
+const APP = ["hoy", "ruta", "vender", "catalogo", "carga", "cobro-venta", "ticket", "cobrar"].map(
+  (n) => `propuestas/app-${n}`,
+);
+
+const PANEL = [
+  { src: "web-pedidos", w: 1440, h: 900, t: "Pedidos del día" },
+  { src: "web-recorrido", w: 1440, h: 900, t: "Recorrido GPS de un vendedor" },
+  { src: "web-cobranza", w: 1191, h: 725, t: "Quién debe y cuánto" },
+  { src: "web-productos", w: 1440, h: 900, t: "Catálogo y existencias" },
+];
+
 function WhatsAppButton() {
   return (
     <a
@@ -118,7 +129,21 @@ export default function PropuestaMeza() {
             Para su venta en ruta
           </h2>
           <p className="mb-8 mt-3 text-base font-medium text-muted">Las capturas usan datos de demostración.</p>
-          <RepartyaShowcase t={t} />
+          <RepartyaShowcase t={t} shots={APP} />
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {PANEL.map((p) => (
+              <figure key={p.src}>
+                <Image
+                  src={`/images/propuestas/${p.src}.webp`}
+                  alt={p.t}
+                  width={p.w}
+                  height={p.h}
+                  className="w-full rounded-2xl border border-line"
+                />
+                <figcaption className="mt-2 text-[15px] font-semibold text-muted">{p.t}</figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         <section className="bg-surface py-16 md:py-20">
