@@ -138,7 +138,7 @@ export default function Contact() {
               onClick={() => fbqTrack("Contact")}
               className="card-shadow group flex items-center gap-[15px] rounded-[14px] border border-line bg-white p-5 transition-all hover:border-[#B9D2FF] hover:bg-[#F8FAFF]"
             >
-              <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent">
+              <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent-ink">
                 <MessageCircle size={24} strokeWidth={1.8} />
               </div>
               <div className="flex-1">
@@ -152,7 +152,7 @@ export default function Contact() {
               <ArrowUpRight
                 size={20}
                 strokeWidth={2}
-                className="shrink-0 text-faint transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                className="shrink-0 text-faint transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-ink"
               />
             </a>
           </motion.div>

@@ -27,7 +27,7 @@ function LangToggle({ onDark }: { onDark: boolean }) {
           className={`px-[11px] py-1.5 text-[12.5px] font-bold uppercase transition-all ${
             lang === l
               ? onDark
-                ? "bg-white text-accent"
+                ? "bg-white text-accent-ink"
                 : "bg-accent text-white"
               : onDark
                 ? "text-white opacity-80 hover:opacity-100"

@@ -3,7 +3,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { FOOD_URL, type Dict } from "@/lib/i18n";
 
 const BADGE = {
-  live: "bg-[#E7F8F0] text-success",
+  live: "bg-[#E7F8F0] text-[#067647]",
   soon: "bg-[#FEF0C7] text-[#B54708]",
 };
 
@@ -57,7 +57,7 @@ export default function ProjectCards({ t }: { t: Dict }) {
           <div className="relative h-[196px] bg-[#F2F4F7]">
             <Image
               src="/images/repartya-food-web.webp"
-              alt={t.foodName}
+              alt={t.alts.food}
               fill
               sizes="(max-width: 768px) 100vw, 560px"
               className="object-cover object-left-top"
@@ -69,7 +69,7 @@ export default function ProjectCards({ t }: { t: Dict }) {
           href={FOOD_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-bold text-accent"
+          className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-bold text-accent-ink"
         >
           {t.foodCta} <ArrowUpRight size={16} />
         </a>
@@ -79,7 +79,7 @@ export default function ProjectCards({ t }: { t: Dict }) {
         <ul className="mt-4 grid gap-x-5 gap-y-2 sm:grid-cols-2">
           {t.dentalItems.map((item) => (
             <li key={item} className="flex items-start gap-2 text-[14px] font-medium text-foreground">
-              <Check size={15} strokeWidth={3} className="mt-0.5 shrink-0 text-accent" />
+              <Check size={15} strokeWidth={3} className="mt-0.5 shrink-0 text-accent-ink" />
               {item}
             </li>
           ))}

@@ -6,11 +6,11 @@ export default defineConfig({
   testDir: "./tests/e2e",
   workers: 1,
   timeout: 60_000,
-  use: { baseURL: `http://localhost:${PORT}`, headless: false },
+  use: { baseURL: `http://localhost:${PORT}`, headless: !!process.env.CI },
   webServer: {
     command: `npm run dev -- -p ${PORT}`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: true,
+    reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
 });

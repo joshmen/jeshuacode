@@ -7,7 +7,7 @@ export default function PlayBadge({ small, label }: { small: string; label: stri
       href={PLAY_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={label}
+      aria-label={`${small} Google Play. ${label}`}
       data-testid="play-badge"
       className="inline-flex items-center gap-3 rounded-[11px] bg-[#101828] px-5 py-2.5 text-left text-white transition-all hover:-translate-y-px hover:bg-black"
     >

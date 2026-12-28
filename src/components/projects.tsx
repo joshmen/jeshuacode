@@ -40,7 +40,7 @@ export default function Projects() {
           {...reveal}
           className="mt-6 flex flex-col items-start gap-5 rounded-2xl border-2 border-dashed border-accent/30 bg-accent-light/40 p-[30px] md:flex-row md:items-center"
         >
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-accent">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-accent-ink">
             <Plus size={22} strokeWidth={2.2} />
           </div>
           <div className="flex-1">

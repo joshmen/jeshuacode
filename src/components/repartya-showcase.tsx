@@ -15,14 +15,14 @@ export default function RepartyaShowcase({ t, shots = LANDING_SHOTS }: { t: Dict
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <div className="inline-flex items-center gap-[7px] rounded-full bg-[#E7F8F0] px-[13px] py-1.5 text-[12.5px] font-extrabold text-success">
+          <div className="inline-flex items-center gap-[7px] rounded-full bg-[#E7F8F0] px-[13px] py-1.5 text-[12.5px] font-extrabold text-[#067647]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" />
             {t.featBadge}
           </div>
           <h3 className="mt-4 text-[28px] font-extrabold tracking-[-0.02em] text-navy md:text-[34px]">
             {t.featName}
           </h3>
-          <div className="mt-1 text-[15px] font-bold text-accent">{t.featTag}</div>
+          <div className="mt-1 text-[15px] font-bold text-accent-ink">{t.featTag}</div>
           <p className="mt-3 max-w-[62ch] text-base font-medium leading-relaxed text-muted">{t.featDesc}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -31,7 +31,7 @@ export default function RepartyaShowcase({ t, shots = LANDING_SHOTS }: { t: Dict
             href={REPARTYA_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-[11px] border border-line px-5 py-[15px] text-[15px] font-bold leading-none text-accent hover:border-accent/50"
+            className="inline-flex items-center gap-2 rounded-[11px] border border-line px-5 py-[15px] text-[15px] font-bold leading-none text-accent-ink hover:border-accent/50"
           >
             {t.repartyaSiteCta} <ArrowUpRight size={16} />
           </a>
@@ -42,12 +42,24 @@ export default function RepartyaShowcase({ t, shots = LANDING_SHOTS }: { t: Dict
       <div className="relative mt-8 aspect-[1425/528] w-full overflow-hidden rounded-2xl border border-line bg-[#F2F4F7]">
         <Image
           src="/images/repartya/web-tablero.webp"
-          alt={t.repartyaWebAlt}
+          alt={t.alts["web-tablero"]}
           fill
           sizes="(max-width: 1024px) 100vw, 1120px"
           className="object-cover object-top"
         />
       </div>
+
+      <p className="mt-2 text-right text-[13px] font-medium text-faint">
+        {t.mapCredit}{" "}
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline"
+        >
+          © OpenStreetMap
+        </a>
+      </p>
 
       <div
         className={`mx-auto mt-6 grid grid-cols-2 gap-3 md:gap-5 ${
@@ -58,7 +70,7 @@ export default function RepartyaShowcase({ t, shots = LANDING_SHOTS }: { t: Dict
           <Image
             key={shot}
             src={`/images/${shot}.webp`}
-            alt={t.repartyaAppAlt}
+            alt={t.alts[shot.split("/")[1]]}
             width={540}
             height={1200}
             className="w-full rounded-2xl border border-line"
@@ -73,7 +85,7 @@ export default function RepartyaShowcase({ t, shots = LANDING_SHOTS }: { t: Dict
             <ul className="mt-3 flex flex-col gap-2.5">
               {group.items.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-[15px] font-medium text-foreground">
-                  <Check size={16} strokeWidth={3} className="mt-1 shrink-0 text-accent" />
+                  <Check size={16} strokeWidth={3} className="mt-1 shrink-0 text-accent-ink" />
                   {item}
                 </li>
               ))}
@@ -83,7 +95,7 @@ export default function RepartyaShowcase({ t, shots = LANDING_SHOTS }: { t: Dict
       </div>
 
       <div className="mt-9 rounded-2xl bg-accent-light px-6 py-5">
-        <div className="text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent">{t.caseBadge}</div>
+        <div className="text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent-ink">{t.caseBadge}</div>
         <p className="mt-2 text-[17px] font-medium text-foreground">
           <strong className="font-extrabold text-navy">{t.caseName}.</strong> {t.caseText}
         </p>

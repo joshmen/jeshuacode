@@ -80,10 +80,10 @@ export default function BotChat() {
         className="card-shadow absolute bottom-14 -left-8 hidden w-[212px] rounded-[14px] border border-line bg-white p-3.5 sm:block"
       >
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E7F8F0] text-success">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E7F8F0] text-[#067647]">
             <UserRoundCheck size={15} />
           </div>
-          <div className="text-[11.5px] font-extrabold uppercase tracking-[0.04em] text-success">
+          <div className="text-[11.5px] font-extrabold uppercase tracking-[0.04em] text-[#067647]">
             {t.botLeadTitle}
           </div>
         </div>

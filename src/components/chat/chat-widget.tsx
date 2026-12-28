@@ -196,7 +196,7 @@ export default function ChatWidget() {
                     onClick={() => chat.setTab(tab.id)}
                     className={`flex-1 border-b-2 px-2 py-2.5 text-[13px] font-bold transition-colors ${
                       chat.tab === tab.id
-                        ? "border-accent text-accent"
+                        ? "border-accent text-accent-ink"
                         : "border-transparent text-faint hover:text-muted"
                     }`}
                   >
@@ -237,7 +237,7 @@ export default function ChatWidget() {
         >
           {chat.abierto ? <X size={22} /> : <MessageCircle size={24} />}
           {chat.noLeidos > 0 && !chat.abierto && (
-            <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-cta text-[11px] font-extrabold text-white">
+            <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-cta text-[11px] font-extrabold text-[#101828]">
               {chat.noLeidos}
             </span>
           )}

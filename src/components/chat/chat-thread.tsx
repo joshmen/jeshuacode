@@ -25,7 +25,7 @@ function Escribiendo({ etiqueta }: { etiqueta: string }) {
 function Burbuja({ msg }: { msg: StoredMessage }) {
   if (msg.role === "system") {
     return (
-      <div className="mx-auto flex max-w-[92%] items-center gap-2 rounded-lg bg-accent-light px-3 py-2 text-[12.5px] font-semibold text-accent">
+      <div className="mx-auto flex max-w-[92%] items-center gap-2 rounded-lg bg-accent-light px-3 py-2 text-[12.5px] font-semibold text-accent-ink">
         <UserRoundCheck size={14} className="shrink-0" />
         <span>{msg.text}</span>
       </div>
@@ -115,7 +115,7 @@ export default function ChatThread({
         <button
           type="button"
           onClick={onPedirAsesor}
-          className="mb-2 text-[12.5px] font-bold text-accent transition-colors hover:text-accent-hover"
+          className="mb-2 text-[12.5px] font-bold text-accent-ink transition-colors hover:text-accent-hover"
         >
           {t.chat.pedirAsesor}
         </button>

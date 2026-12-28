@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const WHATSAPP_MEZA =
   "https://wa.me/526681396431?text=" +
-  encodeURIComponent("Hola Josué, vi la propuesta para Productos Meza y quiero platicar.");
+  encodeURIComponent("Hola, Josué. Vi la propuesta para Productos Meza y quiero platicar.");
 
 const SERVICES = [
   {
@@ -35,14 +35,8 @@ const SERVICES = [
   { t: "Reportes", d: "Tableros y reportes con los datos de su operación, armados a su medida." },
 ];
 
-const PHOTOS = [
-  { src: "meza-carne", alt: "Carne y cortes de Productos Meza" },
-  { src: "meza-menudo", alt: "Menudo de Productos Meza" },
-  { src: "meza-tamales", alt: "Tamales de Productos Meza" },
-];
-
 const APP = ["hoy", "ruta", "vender", "catalogo", "carga", "cobro-venta", "ticket", "cobrar"].map(
-  (n) => `propuestas/app-${n}`,
+  (n) => `${["hoy", "ruta", "cobrar"].includes(n) ? "repartya" : "propuestas"}/app-${n}`,
 );
 
 const PANEL = [
@@ -77,7 +71,7 @@ export default function PropuestaMeza() {
       </header>
       <main>
         <section className="mx-auto max-w-[1100px] px-5 py-16 md:py-24">
-          <div className="text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent">
+          <div className="text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent-ink">
             Propuesta para Productos Meza · Los Mochis, Sinaloa
           </div>
           <h1 className="mt-4 max-w-[22ch] text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] text-navy md:text-[50px]">
@@ -92,21 +86,6 @@ export default function PropuestaMeza() {
             <WhatsAppButton />
             <PlayBadge small={t.playSmall} label={t.playAlt} />
           </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-3">
-            {PHOTOS.map((p) => (
-              <Image
-                key={p.src}
-                src={`/images/propuestas/${p.src}.webp`}
-                alt={p.alt}
-                width={800}
-                height={297}
-                className="w-full rounded-2xl border border-line"
-              />
-            ))}
-          </div>
-          <p className="mt-3 text-[13px] font-medium text-faint">
-            Fotografías de productosmeza.com.mx, usadas solo en esta propuesta.
-          </p>
         </section>
 
         <section className="bg-surface py-16 md:py-20">

@@ -75,7 +75,7 @@ export default function LegalLayout({
         <div className="ml-auto flex items-center gap-5">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-muted transition-colors hover:text-accent"
+            className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-muted transition-colors hover:text-accent-ink"
           >
             <ArrowLeft size={16} />
             {h.back}
@@ -117,7 +117,7 @@ export function LegalHeading({
 }) {
   return (
     <div className="max-w-[640px]">
-      <div className="text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent">
+      <div className="text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent-ink">
         {eyebrow}
       </div>
       <h1 className="mt-[15px] text-[32px] font-extrabold leading-[1.08] tracking-[-0.028em] md:text-[42px]">

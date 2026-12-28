@@ -10,19 +10,20 @@ import PlayBadge from "./play-badge";
 
 /** Captura REAL del panel de Handy Sales (proyecto en produccion) en un marco de navegador. */
 function CrmWindow() {
+  const { alts } = useLanguage().t;
   return (
     <div className="w-full overflow-hidden rounded-[14px] bg-white shadow-[0_-6px_90px_rgba(21,155,215,.18),0_30px_70px_rgba(16,24,40,.22)]">
       <div className="flex h-10 items-center gap-2 border-b border-[#ECEEF2] bg-[#F7F8FA] px-4">
         <span className="h-[10px] w-[10px] rounded-full bg-[#ff5f57]" />
         <span className="h-[10px] w-[10px] rounded-full bg-[#febc2e]" />
         <span className="h-[10px] w-[10px] rounded-full bg-[#28c840]" />
-        <div className="ml-3 hidden h-[24px] max-w-[320px] flex-1 items-center rounded-md border border-[#E4E7EC] bg-white px-3 text-[11px] font-medium text-[#98A2B3] sm:flex">
+        <div className="ml-3 hidden h-[24px] max-w-[320px] flex-1 items-center rounded-md border border-[#E4E7EC] bg-white px-3 text-[11px] font-medium text-faint sm:flex">
           app.repartya.com
         </div>
       </div>
       <Image
         src="/images/repartya/web-mapa.webp"
-        alt="Panel de Repartya: vendedores en vivo sobre el mapa, con datos de demostracion"
+        alt={alts.heroWeb}
         width={1440}
         height={900}
         priority
@@ -34,11 +35,12 @@ function CrmWindow() {
 
 /** Captura REAL de la app movil de Handy Sales (emulador) en un marco de telefono. */
 function PhoneMock() {
+  const { alts } = useLanguage().t;
   return (
-    <div className="absolute -bottom-10 -right-4 z-3 hidden w-[150px] overflow-hidden rounded-[24px] border-[6px] border-[#0F1115] bg-[#0F1115] shadow-[0_30px_60px_rgba(16,24,40,.45)] md:block lg:w-[172px]">
+    <div className="absolute -bottom-10 -right-4 z-3 lg:right-[24%] hidden w-[150px] overflow-hidden rounded-[24px] border-[6px] border-[#0F1115] bg-[#0F1115] shadow-[0_30px_60px_rgba(16,24,40,.45)] md:block lg:w-[172px]">
       <Image
         src="/images/repartya/app-hoy.webp"
-        alt="App movil de Repartya: visitas del dia, pedidos y ventas del vendedor"
+        alt={alts.heroApp}
         width={540}
         height={1200}
         className="block w-full rounded-[18px]"

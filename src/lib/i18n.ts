@@ -128,8 +128,8 @@ export interface Dict {
   playAlt: string;
   heroPlayNote: string;
   repartyaSiteCta: string;
-  repartyaAppAlt: string;
-  repartyaWebAlt: string;
+  alts: Record<string, string>;
+  mapCredit: string;
   repartyaGroups: FeatureGroup[];
   caseBadge: string;
   caseName: string;
@@ -258,15 +258,28 @@ const ES: Dict = {
   playAlt: "Repartya en Google Play",
   heroPlayNote: "Repartya, nuestra app de venta en ruta",
   repartyaSiteCta: "Conoce Repartya",
-  repartyaAppAlt: "App de Repartya con datos de demostración",
-  repartyaWebAlt: "Panel web de Repartya con datos de demostración",
+  alts: {
+    "heroWeb": "Panel de Repartya: vendedores en vivo sobre el mapa, con datos de demostración",
+    "heroApp": "App de Repartya: inicio del día del vendedor, con datos de demostración",
+    "web-tablero": "Tablero del panel: ventas, cobrado y vendedores en ruta",
+    "app-hoy": "App: inicio del vendedor con la siguiente parada",
+    "app-ruta": "App: recorrido del día con las paradas visitadas",
+    "app-cobrar": "App: cartera y saldos por cliente",
+    "app-vender": "App: productos de una venta directa",
+    "app-catalogo": "App: catálogo con precio y existencia",
+    "app-carga": "App: carga de la camioneta",
+    "app-cobro-venta": "App: revisión y cobro de la venta",
+    "app-ticket": "App: ticket listo para imprimir",
+    "food": "Repartya Food: portada para pedir a domicilio",
+  },
+  mapCredit: "Mapas:",
   repartyaGroups: [
     {
       role: "Vendedor en ruta",
       items: [
         "Preventa y venta directa desde la camioneta",
         "Cobranza y crédito por cliente",
-        "Facturación CFDI 4.0 desde la ruta",
+        "Facturación CFDI 4.0 desde el panel web y, al activarla por empresa, desde la app del vendedor",
         "Devoluciones, gastos y ticket impreso",
         "Funciona sin señal y sincroniza después",
       ],
@@ -298,7 +311,7 @@ const ES: Dict = {
   foodDesc: "Pedidos a domicilio en Los Mochis: web para que el cliente pida, panel para el restaurante y app para repartidores.",
   foodCta: "Ver sitio",
   dentalBadge: "En desarrollo",
-  dentalName: "DentalOffice",
+  dentalName: "Dental Office",
   dentalDesc: "Sistema para consultorios dentales, hoy en desarrollo y en pruebas.",
   botsTag: "WhatsApp y chat en tu sitio web",
   botsTry: "Prueba gratis",
@@ -611,15 +624,28 @@ const EN: Dict = {
   playAlt: "Repartya on Google Play",
   heroPlayNote: "Repartya, our route sales app",
   repartyaSiteCta: "Explore Repartya",
-  repartyaAppAlt: "Repartya app with demo data",
-  repartyaWebAlt: "Repartya web panel with demo data",
+  alts: {
+    "heroWeb": "Repartya web panel: live sellers on the map, demo data (screen in Spanish)",
+    "heroApp": "Repartya app: the seller's day at a glance, demo data (screen in Spanish)",
+    "web-tablero": "Web dashboard: sales, collections and sellers on route (screen in Spanish)",
+    "app-hoy": "App: seller home with the next stop (screen in Spanish)",
+    "app-ruta": "App: today's route with visited stops (screen in Spanish)",
+    "app-cobrar": "App: customer balances (screen in Spanish)",
+    "app-vender": "App: products in a direct sale (screen in Spanish)",
+    "app-catalogo": "App: catalog with price and stock (screen in Spanish)",
+    "app-carga": "App: truck load (screen in Spanish)",
+    "app-cobro-venta": "App: sale review and payment (screen in Spanish)",
+    "app-ticket": "App: receipt ready to print (screen in Spanish)",
+    "food": "Repartya Food: home page to order delivery (screen in Spanish)",
+  },
+  mapCredit: "Maps:",
   repartyaGroups: [
     {
       role: "Route seller",
       items: [
         "Pre-sales and direct sales from the truck",
         "Collections and customer credit",
-        "CFDI 4.0 invoicing from the route",
+        "CFDI 4.0 invoicing from the web dashboard and, once enabled per company, from the rep's app",
         "Returns, expenses and printed tickets",
         "Works offline and syncs later",
       ],
@@ -645,13 +671,13 @@ const EN: Dict = {
   ],
   caseBadge: "Client in production",
   caseName: "Productos Caseros Jeyma",
-  caseText: "Runs its route sellers on Repartya.",
+  caseText: "Its sales team uses Repartya on the road.",
   foodBadge: "Launching",
   foodName: "Repartya Food",
   foodDesc: "Food delivery in Los Mochis: a web app for customers, a panel for restaurants and an app for couriers.",
   foodCta: "Visit site",
   dentalBadge: "In development",
-  dentalName: "DentalOffice",
+  dentalName: "Dental Office",
   dentalDesc: "A system for dental practices, currently in development and testing.",
   botsTag: "WhatsApp and chat on your website",
   botsTry: "Free trial",
