@@ -7,6 +7,7 @@ import { useLanguage } from "@/lib/language-context";
 import SectionHead from "./section-head";
 import RepartyaShowcase from "./repartya-showcase";
 import ProjectCards from "./project-cards";
+import BotsShowcase from "./bots-showcase";
 
 export default function Projects() {
   const { t } = useLanguage();
@@ -25,6 +26,10 @@ export default function Projects() {
 
         <motion.div {...reveal} className="mt-14">
           <RepartyaShowcase t={t} />
+        </motion.div>
+
+        <motion.div {...reveal} className="mt-6">
+          <BotsShowcase t={t} onLanding />
         </motion.div>
 
         <motion.div {...reveal} className="mt-6">

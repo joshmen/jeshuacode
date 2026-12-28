@@ -3,6 +3,7 @@ import Image from "next/image";
 import { dictionaries } from "@/lib/i18n";
 import RepartyaShowcase from "@/components/repartya-showcase";
 import ProjectCards from "@/components/project-cards";
+import BotsShowcase from "@/components/bots-showcase";
 import PlayBadge from "@/components/play-badge";
 
 // Pagina privada para un prospecto: fuera de buscadores, sin enlace desde la nav.
@@ -151,7 +152,10 @@ export default function PropuestaMeza() {
             <h2 className="mb-8 text-[28px] font-extrabold tracking-[-0.02em] text-navy md:text-[36px]">
               Otros productos que hemos construido
             </h2>
-            <ProjectCards t={t} />
+            <BotsShowcase t={t} />
+            <div className="mt-6">
+              <ProjectCards t={t} />
+            </div>
           </div>
         </section>
 

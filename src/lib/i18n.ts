@@ -141,6 +141,15 @@ export interface Dict {
   dentalBadge: string;
   dentalName: string;
   dentalDesc: string;
+  dentalItems: string[];
+  botsTag: string;
+  botsTry: string;
+  botsTrial: string;
+  botsPlans: string;
+  botsProof: string;
+  botsSignupAlt: string;
+  botsWidgetAlt: string;
+  botsGroups: FeatureGroup[];
   proj3Name: string;
   proj3Desc: string;
   proj3Cta: string;
@@ -290,7 +299,52 @@ const ES: Dict = {
   foodCta: "Ver sitio",
   dentalBadge: "En desarrollo",
   dentalName: "DentalOffice",
-  dentalDesc: "Sistema para consultorios dentales: agenda, expediente, odontograma, presupuestos, pagos y facturación.",
+  dentalDesc: "Sistema para consultorios dentales, hoy en desarrollo y en pruebas.",
+  botsTag: "WhatsApp y chat en tu sitio web",
+  botsTry: "Prueba gratis",
+  botsTrial: "14 días gratis, sin tarjeta. Regístrate con el correo de tu negocio.",
+  botsPlans: "Ver planes",
+  botsProof: "El chat de esta página es nuestro bot. Ábrelo abajo a la derecha y pregúntale.",
+  botsSignupAlt: "Registro en línea de los bots de Jeshua Software",
+  botsWidgetAlt: "Widget de chat de Jeshua Software",
+  botsGroups: [
+    {
+      role: "Para tus clientes",
+      items: [
+        "Bot de WhatsApp con IA",
+        "Chat para tu sitio web con una línea de código",
+        "Respuestas con la información de tu negocio",
+        "Paso a una persona cuando hace falta",
+      ],
+    },
+    {
+      role: "Para tu equipo",
+      items: [
+        "Bandeja de conversaciones",
+        "Captura de clientes potenciales",
+        "Usuarios para tu equipo",
+      ],
+    },
+    {
+      role: "Puesta en marcha",
+      items: [
+        "Registro en línea",
+        "Asistente de configuración en 4 pasos",
+        "Widget con tu nombre, color y logo",
+        "Funciona solo en los dominios que registres",
+      ],
+    },
+  ],
+  dentalItems: [
+    "Agenda por día y semana, con recordatorios",
+    "Expediente del paciente, notas e imágenes",
+    "Odontograma y planes de tratamiento",
+    "Presupuestos en PDF, pagos y caja",
+    "Recetas y consentimientos con firma",
+    "Agenda en línea para que el paciente reserve",
+    "Inventario, laboratorios y reportes",
+    "Facturación CFDI 4.0 (en validación)",
+  ],
   proj3Name: "Tu proyecto aquí",
   proj3Desc: "El siguiente caso de éxito puede ser el tuyo. Cuéntanos tu idea.",
   proj3Cta: "Hablemos",
@@ -598,7 +652,52 @@ const EN: Dict = {
   foodCta: "Visit site",
   dentalBadge: "In development",
   dentalName: "DentalOffice",
-  dentalDesc: "A system for dental practices: scheduling, patient records, odontogram, estimates, payments and invoicing.",
+  dentalDesc: "A system for dental practices, currently in development and testing.",
+  botsTag: "WhatsApp and chat on your website",
+  botsTry: "Free trial",
+  botsTrial: "14 days free, no card required. Sign up with your business email.",
+  botsPlans: "See plans",
+  botsProof: "The chat on this page is our bot. Open it at the bottom right and ask it something.",
+  botsSignupAlt: "Online sign-up for Jeshua Software bots",
+  botsWidgetAlt: "Jeshua Software chat widget",
+  botsGroups: [
+    {
+      role: "For your customers",
+      items: [
+        "AI-powered WhatsApp bot",
+        "Website chat with one line of code",
+        "Answers with your business information",
+        "Hand-off to a person when needed",
+      ],
+    },
+    {
+      role: "For your team",
+      items: [
+        "Conversation inbox",
+        "Lead capture",
+        "User accounts for your team",
+      ],
+    },
+    {
+      role: "Getting started",
+      items: [
+        "Online sign-up",
+        "Four-step setup wizard",
+        "Widget with your name, color and logo",
+        "Runs only on the domains you register",
+      ],
+    },
+  ],
+  dentalItems: [
+    "Daily and weekly schedule with reminders",
+    "Patient records, notes and images",
+    "Odontogram and treatment plans",
+    "PDF estimates, payments and cash register",
+    "Prescriptions and signed consent forms",
+    "Online booking for patients",
+    "Inventory, dental labs and reports",
+    "CFDI 4.0 invoicing (being validated)",
+  ],
   proj3Name: "Your project here",
   proj3Desc: "The next success story could be yours. Tell us your idea.",
   proj3Cta: "Let's talk",
@@ -810,6 +909,7 @@ const EN: Dict = {
 export const dictionaries: Record<Lang, Dict> = { es: ES, en: EN };
 
 export const PLAY_URL = "https://play.google.com/store/apps/details?id=com.repartya.app";
+export const SIGNUP_URL = "https://admin.jeshuasoftware.com/signup";
 export const REPARTYA_URL = "https://repartya.com";
 export const FOOD_URL = "https://repartyafood.com";
 

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { FOOD_URL, type Dict } from "@/lib/i18n";
 
 const BADGE = {
@@ -43,10 +43,10 @@ function Card({
   );
 }
 
-/** Los otros tres productos. DentalOffice va sin imagen: no hay captura real publicable. */
+/** Food y DentalOffice. DentalOffice va sin imagen ni liga: solo existe en pruebas. */
 export default function ProjectCards({ t }: { t: Dict }) {
   return (
-    <div className="grid items-start gap-6 md:grid-cols-3">
+    <div className="grid items-start gap-6 md:grid-cols-2">
       <Card
         id="food"
         badge={t.foodBadge}
@@ -59,7 +59,7 @@ export default function ProjectCards({ t }: { t: Dict }) {
               src="/images/repartya-food-web.webp"
               alt={t.foodName}
               fill
-              sizes="(max-width: 768px) 100vw, 380px"
+              sizes="(max-width: 768px) 100vw, 560px"
               className="object-cover object-left-top"
             />
           </div>
@@ -75,25 +75,16 @@ export default function ProjectCards({ t }: { t: Dict }) {
         </a>
       </Card>
 
-      <Card
-        id="bots"
-        badge={t.proj4Badge}
-        tone="live"
-        name={t.proj4Name}
-        desc={t.proj4Desc}
-        media={
-          <div className="flex h-[196px] flex-col justify-center gap-1.5 bg-[#ECE5DD] px-5">
-            <div className="max-w-[84%] self-end rounded-[9px] rounded-br-[3px] bg-[#D9FDD3] px-2.5 py-1.5 text-[11px] font-medium leading-snug text-[#111B21] shadow-[0_1px_1px_rgba(11,20,26,.13)]">
-              {t.bm1}
-            </div>
-            <div className="max-w-[88%] self-start rounded-[9px] rounded-bl-[3px] bg-white px-2.5 py-1.5 text-[11px] font-medium leading-snug text-[#111B21] shadow-[0_1px_1px_rgba(11,20,26,.13)]">
-              {t.bm4}
-            </div>
-          </div>
-        }
-      />
-
-      <Card id="dental" badge={t.dentalBadge} tone="soon" name={t.dentalName} desc={t.dentalDesc} />
+      <Card id="dental" badge={t.dentalBadge} tone="soon" name={t.dentalName} desc={t.dentalDesc}>
+        <ul className="mt-4 grid gap-x-5 gap-y-2 sm:grid-cols-2">
+          {t.dentalItems.map((item) => (
+            <li key={item} className="flex items-start gap-2 text-[14px] font-medium text-foreground">
+              <Check size={15} strokeWidth={3} className="mt-0.5 shrink-0 text-accent" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Card>
     </div>
   );
 }
