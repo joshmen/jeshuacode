@@ -29,7 +29,7 @@ export default function Faq() {
                     size={22}
                     strokeWidth={2.4}
                     aria-hidden="true"
-                    className={`shrink-0 text-accent transition-transform duration-300 ${
+                    className={`shrink-0 text-accent-ink transition-transform duration-300 ${
                       open ? "rotate-180" : ""
                     }`}
                   />

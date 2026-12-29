@@ -32,7 +32,7 @@ function ServiceFeature({
       className="grid items-center gap-11 md:grid-cols-2 md:gap-16"
     >
       <div className={flip ? "md:order-2" : ""}>
-        <div className="text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent">
+        <div className="text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent-ink">
           {data.eyebrow}
         </div>
         <h3 className="mt-[15px] text-[28px] font-extrabold leading-[1.1] tracking-[-0.02em] text-navy md:text-[36px]">
@@ -47,7 +47,7 @@ function ServiceFeature({
               key={bullet}
               className="flex items-start gap-3 text-[15px] font-semibold text-foreground"
             >
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-light text-accent">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-light text-accent-ink">
                 <Check size={13} strokeWidth={3} />
               </span>
               {bullet}
@@ -63,7 +63,7 @@ function ServiceFeature({
         ) : (
           <div className="relative flex h-[280px] items-center justify-center overflow-hidden rounded-[24px] bg-accent-light shadow-[0_20px_60px_rgba(66,133,244,.14)] md:h-[360px]">
             <Decor variant="section" />
-            <Icon size={96} strokeWidth={1.3} className="relative z-1 text-accent" />
+            <Icon size={96} strokeWidth={1.3} className="relative z-1 text-accent-ink" />
           </div>
         )}
       </div>

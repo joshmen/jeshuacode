@@ -25,7 +25,7 @@ export default function Trust() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="text-center text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent"
+          className="text-center text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent-ink"
         >
           {t.techTitle}
         </motion.div>
@@ -41,7 +41,7 @@ export default function Trust() {
             <motion.span
               key={tech}
               variants={fadeInUp}
-              className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-bold text-muted transition-colors hover:border-accent/40 hover:text-accent"
+              className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-bold text-muted transition-colors hover:border-accent/40 hover:text-accent-ink"
             >
               {tech}
             </motion.span>

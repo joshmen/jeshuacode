@@ -5,6 +5,7 @@
   --color-accent: #159BD7;
   --color-accent-hover: #0F87BD;
   --color-accent-light: #E4F3FB;
+  --color-accent-ink: #066A96;
   /* Verde CTA estilo Nimble */
   --color-cta: #3BD784;
   --color-cta-hover: #2BC974;
@@ -36,7 +37,7 @@ body {
    nav 0 2px 1px rgba(0,0,0,.2) | boton 0 2px 4px rgba(0,0,0,.15) | card 0 5px 25px rgba(0,0,0,.2) */
 .btn-primary {
   background: var(--color-cta);
-  color: #ffffff;
+  color: #101828;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 .btn-primary:hover {

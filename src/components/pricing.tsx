@@ -46,7 +46,7 @@ export default function Pricing() {
                     key={feature}
                     className="flex items-start gap-[11px] text-[14.5px] font-medium leading-snug text-[#344054]"
                   >
-                    <Check size={19} strokeWidth={2.4} className="mt-px shrink-0 text-accent" />
+                    <Check size={19} strokeWidth={2.4} className="mt-px shrink-0 text-accent-ink" />
                     {feature}
                   </li>
                 ))}

@@ -61,6 +61,11 @@ export interface ChatDict {
   cerrar: string;
 }
 
+export interface FeatureGroup {
+  role: string;
+  items: string[];
+}
+
 export interface Faq {
   q: string;
   a: string;
@@ -119,9 +124,33 @@ export interface Dict {
   featName: string;
   featTag: string;
   featDesc: string;
-  proj2Badge: string;
-  proj2Name: string;
-  proj2Desc: string;
+  playSmall: string;
+  playAlt: string;
+  heroPlayNote: string;
+  repartyaSiteCta: string;
+  alts: Record<string, string>;
+  mapCredit: string;
+  repartyaGroups: FeatureGroup[];
+  caseBadge: string;
+  caseName: string;
+  caseText: string;
+  foodBadge: string;
+  foodName: string;
+  foodDesc: string;
+  foodCta: string;
+  dentalBadge: string;
+  dentalName: string;
+  dentalCta: string;
+  dentalDesc: string;
+  dentalItems: string[];
+  botsTag: string;
+  botsTry: string;
+  botsTrial: string;
+  botsPlans: string;
+  botsProof: string;
+  botsSignupAlt: string;
+  botsWidgetAlt: string;
+  botsGroups: FeatureGroup[];
   proj3Name: string;
   proj3Desc: string;
   proj3Cta: string;
@@ -179,8 +208,8 @@ const ES: Dict = {
   navPre: "Precios",
   navCont: "Contacto",
   navCta: "Empieza gratis",
-  h1: "Construimos el software que tu negocio necesita.",
-  sub: "Consultoría y desarrollo a medida: páginas web, bots de atención, apps móviles y sistemas listos para producción.",
+  h1: "Software a la medida e integraciones para tu negocio.",
+  sub: "Desarrollamos lo que te falta, conectamos tus sistemas (ERP, facturación, WhatsApp, apps móviles) y operamos productos propios.",
   cta1: "Agenda una llamada",
   cta2: "Ver proyectos",
   tiny: "Sin compromiso · Respuesta en 24 h",
@@ -203,16 +232,16 @@ const ES: Dict = {
   featsEy: "Servicios estrella",
   featsTitle: "Lo que mejor sabemos hacer",
   servEy: "Servicios",
-  servTitle: "Todo lo que tu negocio necesita para crecer",
-  servSub: "Un solo equipo para tu web, tus bots, tus apps y tu software a medida.",
+  servTitle: "Lo que necesites de sistemas, en un solo equipo",
+  servSub: "Un sistema nuevo, una integración o un ajuste a lo que ya usas: web, apps, bots y software a la medida.",
   svc1t: "Páginas y sitios web",
   svc1d: "Sitios rápidos, modernos y optimizados para convertir visitantes en clientes.",
   svc2t: "Bots y automatización",
   svc2d: "Bots de atención por WhatsApp y automatización de tareas con IA.",
   svc3t: "Apps móviles",
   svc3d: "Apps nativas multiplataforma con React Native, listas para las tiendas.",
-  svc4t: "Software a medida & SaaS",
-  svc4d: "Plataformas multi-tenant, integraciones y pasarelas de pago como Stripe.",
+  svc4t: "Software a medida e integraciones",
+  svc4d: "Conectamos tu ERP, facturación, WhatsApp y apps móviles, o construimos el sistema que te falta.",
   svc5t: "Consultoría tecnológica",
   svc5d: "Arquitectura de software, selección de stack y roadmap técnico.",
   svc6t: "Cloud & DevOps",
@@ -221,22 +250,123 @@ const ES: Dict = {
   procTitle: "De la idea a producción, sin fricción",
   projEy: "Proyectos",
   projTitle: "Trabajo que habla por nosotros",
-  projSub: "Algunos de los productos que hemos construido y estamos construyendo.",
+  projSub: "Productos propios que hemos construido, en producción y en desarrollo.",
   featBadge: "En producción",
   featName: "Repartya",
-  featTag: "CRM de ventas en campo",
-  featDesc:
-    "Plataforma completa para equipos de ventas: pedidos, rutas, clientes, facturación (CFDI) y un bot de atención. App móvil + panel web + API.",
-  proj2Badge: "En desarrollo",
-  proj2Name: "Productos Caseros Jeyma",
-  proj2Desc: "Sitio web y catálogo en línea para una marca de productos caseros.",
+  featTag: "Ventas, rutas y cobranza en campo",
+  featDesc: "Sistema para distribuidoras y equipos que venden en ruta: app Android para el vendedor y panel web para la oficina. La app trabaja sin señal y sincroniza al volver la red.",
+  playSmall: "Disponible en",
+  playAlt: "Repartya en Google Play",
+  heroPlayNote: "Repartya, nuestra app de venta en ruta",
+  repartyaSiteCta: "Conoce Repartya",
+  alts: {
+    "dental": "Agenda semanal de Dental Office, con datos de demostración",
+    "heroWeb": "Panel de Repartya: vendedores en vivo sobre el mapa, con datos de demostración",
+    "heroApp": "App de Repartya: inicio del día del vendedor, con datos de demostración",
+    "web-tablero": "Tablero del panel: ventas, cobrado y vendedores en ruta",
+    "app-hoy": "App: inicio del vendedor con la siguiente parada",
+    "app-ruta": "App: recorrido del día con las paradas visitadas",
+    "app-cobrar": "App: cartera y saldos por cliente",
+    "app-vender": "App: productos de una venta directa",
+    "app-catalogo": "App: catálogo con precio y existencia",
+    "app-carga": "App: carga de la camioneta",
+    "app-cobro-venta": "App: revisión y cobro de la venta",
+    "app-ticket": "App: ticket listo para imprimir",
+    "food": "Repartya Food: portada para pedir a domicilio",
+  },
+  mapCredit: "Mapas:",
+  repartyaGroups: [
+    {
+      role: "Vendedor en ruta",
+      items: [
+        "Preventa y venta directa desde la camioneta",
+        "Cobranza y crédito por cliente",
+        "Facturación CFDI 4.0 desde el panel web y, al activarla por empresa, desde la app del vendedor",
+        "Devoluciones, gastos y ticket impreso",
+        "Funciona sin señal y sincroniza después",
+      ],
+    },
+    {
+      role: "Supervisor",
+      items: [
+        "Mapa en vivo de los vendedores",
+        "Actividad del equipo",
+        "Rutas y cargas de camioneta",
+        "Corte de cada ruta",
+      ],
+    },
+    {
+      role: "Dueño y administración",
+      items: [
+        "Panel web con pedidos, clientes y productos",
+        "Inventario y existencias",
+        "Cartera por cobrar y facturación",
+        "Reportes y metas de venta",
+      ],
+    },
+  ],
+  caseBadge: "Cliente en producción",
+  caseName: "Productos Caseros Jeyma",
+  caseText: "Opera con sus vendedores en ruta sobre Repartya.",
+  foodBadge: "En lanzamiento",
+  foodName: "Repartya Food",
+  foodDesc: "Pedidos a domicilio en Los Mochis: web para que el cliente pida, panel para el restaurante y app para repartidores.",
+  foodCta: "Ver sitio",
+  dentalBadge: "En desarrollo",
+  dentalName: "Dental Office",
+  dentalCta: "Conócelo",
+  dentalDesc: "Sistema para consultorios dentales, hoy en desarrollo y en pruebas.",
+  botsTag: "WhatsApp y chat en tu sitio web",
+  botsTry: "Prueba gratis",
+  botsTrial: "14 días gratis, sin tarjeta. Regístrate con el correo de tu negocio.",
+  botsPlans: "Ver planes",
+  botsProof: "El chat de esta página es nuestro bot. Ábrelo abajo a la derecha y pregúntale.",
+  botsSignupAlt: "Registro en línea de los bots de Jeshua Software",
+  botsWidgetAlt: "Widget de chat de Jeshua Software",
+  botsGroups: [
+    {
+      role: "Para tus clientes",
+      items: [
+        "Bot de WhatsApp con IA",
+        "Chat para tu sitio web con una línea de código",
+        "Respuestas con la información de tu negocio",
+        "Paso a una persona cuando hace falta",
+      ],
+    },
+    {
+      role: "Para tu equipo",
+      items: [
+        "Bandeja de conversaciones",
+        "Captura de clientes potenciales",
+        "Usuarios para tu equipo",
+      ],
+    },
+    {
+      role: "Puesta en marcha",
+      items: [
+        "Registro en línea",
+        "Asistente de configuración en 4 pasos",
+        "Widget con tu nombre, color y logo",
+        "Funciona solo en los dominios que registres",
+      ],
+    },
+  ],
+  dentalItems: [
+    "Agenda por día y semana, con recordatorios",
+    "Expediente del paciente, notas e imágenes",
+    "Odontograma y planes de tratamiento",
+    "Presupuestos en PDF, pagos y caja",
+    "Recetas y consentimientos con firma",
+    "Agenda en línea para que el paciente reserve",
+    "Inventario, laboratorios y reportes",
+    "Facturación CFDI 4.0 (en validación)",
+  ],
   proj3Name: "Tu proyecto aquí",
   proj3Desc: "El siguiente caso de éxito puede ser el tuyo. Cuéntanos tu idea.",
   proj3Cta: "Hablemos",
   proj4Badge: "En vivo",
   proj4Name: "Bots con IA",
-  proj4Desc:
-    "Plataforma propia de bots de WhatsApp: responden con la información de cada negocio y capturan clientes potenciales solos.",
+  proj4Desc: "Plataforma propia de bots de WhatsApp y chat web: responden con la información de cada negocio, capturan clientes potenciales y pasan la conversación a una persona.",
   tmEy: "Testimonios",
   tmTitle: "Lo que dicen nuestros clientes",
   proofEy: "Resultados reales",
@@ -249,8 +379,8 @@ const ES: Dict = {
   priceNote: "Todos los planes incluyen reuniones de seguimiento y soporte post-lanzamiento.",
   faqEy: "Preguntas frecuentes",
   faqTitle: "Resolvemos tus dudas",
-  ctaTitle: "¿Listo para construir tu próximo producto?",
-  ctaSub: "Agenda una llamada sin compromiso. Te respondemos en menos de 24 horas.",
+  ctaTitle: "¿Qué necesita resolver tu negocio?",
+  ctaSub: "Un sistema, una integración o una app. Agenda una llamada sin compromiso: respondemos en menos de 24 horas.",
   ctaBtn: "Agenda una llamada",
   ctaWa: "Escríbenos por WhatsApp",
   contEy: "Contacto",
@@ -315,25 +445,25 @@ const ES: Dict = {
     },
     {
       eyebrow: "Software a medida",
-      title: "Plataformas listas para producción",
+      title: "Software a medida e integraciones",
       desc: "Construimos sistemas multi-tenant, apps móviles e integraciones a la medida de tu operación.",
       bullets: [
         "Apps móviles con React Native",
         "Backend .NET y PostgreSQL",
-        "Integraciones y pasarelas de pago",
+        "Integración con ERP, facturación y pagos",
         "Cloud, CI/CD y monitoreo",
       ],
     },
   ],
   proofStats: [
-    { n: "2", label: "proyectos en producción y desarrollo" },
+    { n: "4", label: "productos propios en producción y desarrollo" },
     { n: "8+", label: "tecnologías de primer nivel" },
     { n: "24h", label: "tiempo de respuesta" },
     { n: "ES/EN", label: "atención bilingüe" },
   ],
   proofFacts: [
     "Facturación CFDI real ante el SAT",
-    "App móvil iOS y Android offline-first",
+    "App Android en Google Play que trabaja sin señal",
     "Plataforma multi-tenant en producción",
     "Bots de WhatsApp con IA",
   ],
@@ -446,8 +576,8 @@ const EN: Dict = {
   navPre: "Pricing",
   navCont: "Contact",
   navCta: "Start free",
-  h1: "We build the software your business needs.",
-  sub: "Consulting and custom development: websites, support bots, mobile apps and systems ready for production.",
+  h1: "Custom software and integrations for your business.",
+  sub: "We build what you are missing, connect your systems (ERP, invoicing, WhatsApp, mobile apps) and run our own products.",
   cta1: "Book a call",
   cta2: "See projects",
   tiny: "No commitment · Reply within 24h",
@@ -470,16 +600,16 @@ const EN: Dict = {
   featsEy: "Flagship services",
   featsTitle: "What we do best",
   servEy: "Services",
-  servTitle: "Everything your business needs to grow",
-  servSub: "One team for your website, your bots, your apps and your custom software.",
+  servTitle: "Whatever your systems need, one team",
+  servSub: "A new system, an integration or a change to what you already use: web, apps, bots and custom software.",
   svc1t: "Websites & landing pages",
   svc1d: "Fast, modern sites optimized to turn visitors into customers.",
   svc2t: "Bots & automation",
   svc2d: "WhatsApp support bots and AI-powered task automation.",
   svc3t: "Mobile apps",
   svc3d: "Cross-platform native apps with React Native, store-ready.",
-  svc4t: "Custom software & SaaS",
-  svc4d: "Multi-tenant platforms, integrations and payment gateways like Stripe.",
+  svc4t: "Custom software and integrations",
+  svc4d: "We connect your ERP, invoicing, WhatsApp and mobile apps, or build the system you are missing.",
   svc5t: "Tech consulting",
   svc5d: "Software architecture, stack selection and technical roadmap.",
   svc6t: "Cloud & DevOps",
@@ -488,22 +618,123 @@ const EN: Dict = {
   procTitle: "From idea to production, without friction",
   projEy: "Projects",
   projTitle: "Work that speaks for itself",
-  projSub: "Some of the products we have built and are building.",
+  projSub: "Our own products, in production and in development.",
   featBadge: "In production",
   featName: "Repartya",
-  featTag: "Field sales CRM",
-  featDesc:
-    "Complete platform for sales teams: orders, routes, customers, invoicing (CFDI) and a support bot. Mobile app + web panel + API.",
-  proj2Badge: "In progress",
-  proj2Name: "Productos Caseros Jeyma",
-  proj2Desc: "Website and online catalog for a homemade-goods brand.",
+  featTag: "Field sales, routes and collections",
+  featDesc: "A system for distributors and route sales teams: an Android app for the seller and a web panel for the office. The app works offline and syncs when the signal returns.",
+  playSmall: "Get it on",
+  playAlt: "Repartya on Google Play",
+  heroPlayNote: "Repartya, our route sales app",
+  repartyaSiteCta: "Explore Repartya",
+  alts: {
+    "dental": "Dental Office weekly schedule, demo data (screen in Spanish)",
+    "heroWeb": "Repartya web panel: live sellers on the map, demo data (screen in Spanish)",
+    "heroApp": "Repartya app: the seller's day at a glance, demo data (screen in Spanish)",
+    "web-tablero": "Web dashboard: sales, collections and sellers on route (screen in Spanish)",
+    "app-hoy": "App: seller home with the next stop (screen in Spanish)",
+    "app-ruta": "App: today's route with visited stops (screen in Spanish)",
+    "app-cobrar": "App: customer balances (screen in Spanish)",
+    "app-vender": "App: products in a direct sale (screen in Spanish)",
+    "app-catalogo": "App: catalog with price and stock (screen in Spanish)",
+    "app-carga": "App: truck load (screen in Spanish)",
+    "app-cobro-venta": "App: sale review and payment (screen in Spanish)",
+    "app-ticket": "App: receipt ready to print (screen in Spanish)",
+    "food": "Repartya Food: home page to order delivery (screen in Spanish)",
+  },
+  mapCredit: "Maps:",
+  repartyaGroups: [
+    {
+      role: "Route seller",
+      items: [
+        "Pre-sales and direct sales from the truck",
+        "Collections and customer credit",
+        "CFDI 4.0 invoicing from the web dashboard and, once enabled per company, from the rep's app",
+        "Returns, expenses and printed tickets",
+        "Works offline and syncs later",
+      ],
+    },
+    {
+      role: "Supervisor",
+      items: [
+        "Live map of sellers",
+        "Team activity",
+        "Routes and truck loads",
+        "End-of-route cash close",
+      ],
+    },
+    {
+      role: "Owner and back office",
+      items: [
+        "Web panel with orders, customers and products",
+        "Inventory and stock",
+        "Receivables and invoicing",
+        "Reports and sales targets",
+      ],
+    },
+  ],
+  caseBadge: "Client in production",
+  caseName: "Productos Caseros Jeyma",
+  caseText: "Its sales team uses Repartya on the road.",
+  foodBadge: "Launching",
+  foodName: "Repartya Food",
+  foodDesc: "Food delivery in Los Mochis: a web app for customers, a panel for restaurants and an app for couriers.",
+  foodCta: "Visit site",
+  dentalBadge: "In development",
+  dentalName: "Dental Office",
+  dentalCta: "Learn more",
+  dentalDesc: "A system for dental practices, currently in development and testing.",
+  botsTag: "WhatsApp and chat on your website",
+  botsTry: "Free trial",
+  botsTrial: "14 days free, no card required. Sign up with your business email.",
+  botsPlans: "See plans",
+  botsProof: "The chat on this page is our bot. Open it at the bottom right and ask it something.",
+  botsSignupAlt: "Online sign-up for Jeshua Software bots",
+  botsWidgetAlt: "Jeshua Software chat widget",
+  botsGroups: [
+    {
+      role: "For your customers",
+      items: [
+        "AI-powered WhatsApp bot",
+        "Website chat with one line of code",
+        "Answers with your business information",
+        "Hand-off to a person when needed",
+      ],
+    },
+    {
+      role: "For your team",
+      items: [
+        "Conversation inbox",
+        "Lead capture",
+        "User accounts for your team",
+      ],
+    },
+    {
+      role: "Getting started",
+      items: [
+        "Online sign-up",
+        "Four-step setup wizard",
+        "Widget with your name, color and logo",
+        "Runs only on the domains you register",
+      ],
+    },
+  ],
+  dentalItems: [
+    "Daily and weekly schedule with reminders",
+    "Patient records, notes and images",
+    "Odontogram and treatment plans",
+    "PDF estimates, payments and cash register",
+    "Prescriptions and signed consent forms",
+    "Online booking for patients",
+    "Inventory, dental labs and reports",
+    "CFDI 4.0 invoicing (being validated)",
+  ],
   proj3Name: "Your project here",
   proj3Desc: "The next success story could be yours. Tell us your idea.",
   proj3Cta: "Let's talk",
   proj4Badge: "Live",
   proj4Name: "AI bots",
-  proj4Desc:
-    "Our own WhatsApp bot platform: it answers with each business's own information and captures leads on its own.",
+  proj4Desc: "Our own WhatsApp and web chat bot platform: it answers with each business's own information, captures leads and hands the conversation to a person.",
   tmEy: "Testimonials",
   tmTitle: "What our clients say",
   proofEy: "Real results",
@@ -516,8 +747,8 @@ const EN: Dict = {
   priceNote: "All plans include follow-up meetings and post-launch support.",
   faqEy: "FAQ",
   faqTitle: "Answering your questions",
-  ctaTitle: "Ready to build your next product?",
-  ctaSub: "Book a no-commitment call. We reply in under 24 hours.",
+  ctaTitle: "What does your business need to solve?",
+  ctaSub: "A system, an integration or an app. Book a no-commitment call: we reply in under 24 hours.",
   ctaBtn: "Book a call",
   ctaWa: "Message us on WhatsApp",
   contEy: "Contact",
@@ -582,25 +813,25 @@ const EN: Dict = {
     },
     {
       eyebrow: "Custom software",
-      title: "Production-ready platforms",
+      title: "Custom software and integrations",
       desc: "We build multi-tenant systems, mobile apps and integrations tailored to your operation.",
       bullets: [
         "Mobile apps with React Native",
         ".NET backend and PostgreSQL",
-        "Integrations and payment gateways",
+        "ERP, invoicing and payment integrations",
         "Cloud, CI/CD and monitoring",
       ],
     },
   ],
   proofStats: [
-    { n: "2", label: "projects in production and development" },
+    { n: "4", label: "own products in production and development" },
     { n: "8+", label: "world-class technologies" },
     { n: "24h", label: "response time" },
     { n: "ES/EN", label: "bilingual support" },
   ],
   proofFacts: [
     "Real CFDI invoicing with the SAT",
-    "iOS and Android app, offline-first",
+    "Android app on Google Play that works offline",
     "Multi-tenant platform in production",
     "AI-powered WhatsApp bots",
   ],
@@ -707,6 +938,11 @@ const EN: Dict = {
 };
 
 export const dictionaries: Record<Lang, Dict> = { es: ES, en: EN };
+
+export const PLAY_URL = "https://play.google.com/store/apps/details?id=com.repartya.app";
+export const SIGNUP_URL = "https://admin.jeshuasoftware.com/signup";
+export const REPARTYA_URL = "https://repartya.com";
+export const FOOD_URL = "https://repartyafood.com";
 
 export const WHATSAPP_URL =
   "https://wa.me/526681396431?text=" +

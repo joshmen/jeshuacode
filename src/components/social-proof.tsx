@@ -25,7 +25,7 @@ export default function SocialProof() {
         >
           {t.proofStats.map((stat) => (
             <motion.div key={stat.label} variants={fadeInUp}>
-              <div className="text-[44px] font-extrabold leading-none tracking-[-0.02em] text-accent">
+              <div className="text-[44px] font-extrabold leading-none tracking-[-0.02em] text-accent-ink">
                 {stat.n}
               </div>
               <div className="mx-auto mt-[9px] max-w-[16ch] text-[14px] font-semibold leading-snug text-muted">
@@ -48,7 +48,7 @@ export default function SocialProof() {
               variants={fadeInUp}
               className="card-shadow flex items-center gap-[11px] rounded-[14px] border border-line bg-white px-[18px] py-4"
             >
-              <BadgeCheck size={20} strokeWidth={2} className="shrink-0 text-accent" />
+              <BadgeCheck size={20} strokeWidth={2} className="shrink-0 text-accent-ink" />
               <span className="text-[14.5px] font-semibold leading-snug text-foreground">
                 {fact}
               </span>

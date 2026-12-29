@@ -19,7 +19,7 @@ export default function SectionHead({ eyebrow, title, sub, centered }: SectionHe
       viewport={{ once: true, margin: "-80px" }}
       className={centered ? "mx-auto max-w-[700px] text-center" : "max-w-[600px]"}
     >
-      <div className="text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent">
+      <div className="text-[13px] font-extrabold uppercase tracking-[0.09em] text-accent-ink">
         {eyebrow}
       </div>
       <h2 className="mt-[15px] text-[32px] font-extrabold leading-[1.08] tracking-[-0.028em] md:text-[46px]">
