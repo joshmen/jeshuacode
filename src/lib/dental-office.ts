@@ -2,11 +2,11 @@
 // por eso no importa nada con alias.
 
 /**
- * Logo elegido: "a" (diente), "b" (monograma DO) o "c" (diente en la agenda).
- * Al cambiarlo, copiar también public/images/dental-office/mark-X.svg a
- * src/app/dental-office/icon.svg (favicon). La prueba e2e falla si no coinciden.
+ * Logo elegido: B2, monograma DO donde la O es un diente. El favicon usa una versión
+ * más gruesa (favicon-b2.svg), copiada en src/app/dental-office/icon.svg para que
+ * Next la sirva. La prueba e2e falla si no coinciden.
  */
-export const DENTAL_LOGO: "a" | "b" | "c" = "a";
+export const DENTAL_LOGO = "b2";
 
 const img = "/images/dental-office";
 export const DENTAL_LOGO_SRC = `${img}/logo-${DENTAL_LOGO}.svg`;

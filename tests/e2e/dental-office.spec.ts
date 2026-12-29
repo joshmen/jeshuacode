@@ -103,8 +103,9 @@ test("en el dominio propio la raíz es Dental Office; en el de Jeshua no cambia"
 });
 
 test("el favicon corresponde al logo elegido", () => {
+  expect(DENTAL_LOGO).toBe("b2");
   expect(readFileSync("src/app/dental-office/icon.svg", "utf8")).toBe(
-    readFileSync(`public/images/dental-office/mark-${DENTAL_LOGO}.svg`, "utf8"),
+    readFileSync(`public/images/dental-office/favicon-${DENTAL_LOGO}.svg`, "utf8"),
   );
 });
 
